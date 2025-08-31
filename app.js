@@ -5,10 +5,10 @@ let started = false;
 let level = 0;
 
 let h2 = document.querySelector("h2");
-
 let btns = ["red", "yellow", "green", "purple"]
+let startBtn = document.getElementById("startBtn");
 
-document.addEventListener("keypress", function () {
+startBtn.addEventListener("click", function () {
     if (started == false) {
         started = true;
         levelUP();
@@ -46,7 +46,8 @@ function checkAns(idx) {
             setTimeout(levelUP(), 1000);
         }
     } else {
-        h2.innerHTML = `Game over! Your score : <b>${level}</b><br> Press any key to start again.`;
+        h2.innerHTML = `Game over! Your score : <b>${level}</b>`;
+        startBtn.innerText= "Again start"
         document.querySelector("body").style.backgroundColor = "red"
         setTimeout(function () {
             document.querySelector("body").style.backgroundColor = "white"
